@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import warnings
 warnings.filterwarnings("ignore")
 import tensorflow as tf
@@ -258,4 +258,4 @@ plt.show()
 
 scores = model.evaluate(test_ds)
 model.save('saved_models/first_model.h5')
->>>>>>> 2c5c79985acb707a9f32c0c4f4195ecf6661f257
+

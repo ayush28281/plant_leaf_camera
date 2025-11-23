@@ -1,6 +1,6 @@
-<<<<<<< HEAD
+
 https://data.mendeley.com/datasets/tywbtsjrjv/1
-=======
+
 https://data.mendeley.com/datasets/tywbtsjrjv/1
->>>>>>> 2c5c79985acb707a9f32c0c4f4195ecf6661f257
+
 https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset

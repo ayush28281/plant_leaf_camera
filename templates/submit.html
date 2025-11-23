@@ -1,191 +1,182 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Disease Detection</title>
+    <title>Plant Disease Detection Result</title>
+
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+
+        .result-container {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .img-card {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 12px;
+            border: 2px solid #ddd;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #2d3436;
+        }
+
+        .progress-bar {
+            width: 70%;
+            height: 20px;
+            border-radius: 10px;
+            background: #dfe6e9;
+            margin: 10px auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b894, #55efc4);
+        }
+
+        .buy-btn {
+            background: #0984e3;
+            padding: 10px 18px;
+            color: white;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #00b894;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
-    <div class="navbar">
-        <nav>
-            <div id="site-logo">
-                <a href="/">
-                    <img id="logo" src="{{ url_for('static', filename='download.png') }}" alt="logo">
-                </a>
-            </div> <!-- End of Logo-->
-        </nav>
-    </div> <!-- End of navbar -->
 
-    <div class="submit-container">
-        <h1 style="text-align: center;"><b>{{ title }}🍂</b></h1>
-        <p style="text-align: center; color: #b2becd;"><strong>Confidence:</strong> {{ confidence }}%</p>
+<div class="navbar">
+    <nav>
+        <div id="site-logo">
+            <a href="/">
+                <img id="logo" src="{{ url_for('static', filename='download.png') }}" alt="logo">
+            </a>
+        </div>
+    </nav>
+</div>
 
-        <center>
+<div class="result-container">
+
+    <!-- Title -->
+    <div class="card">
+        <h1 style="text-align:center;"><b>{{ title }} 🍂</b></h1>
+        <p style="text-align:center; color:#636e72;">
+            <strong>Confidence:</strong> {{ confidence }}%
+        </p>
+
+        <!-- Confidence Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:{{ confidence }}%;"></div>
+        </div>
+    </div>
+
+    <!-- Uploaded + Reference Images -->
+    <div class="card">
+        <h3 class="section-title">Image Comparison</h3>
+
+        <div class="flex-center">
             <div>
-                <div style="width: 30%;">
-                    <h5>Your Uploaded Image:</h5>
-                    <img src="{{ uploaded_image }}" width="350" height="350" alt="Uploaded Image">
-                    <h5>Reference Image:</h5>
-                    <img src="{{ image_url }}" width="350" height="350" alt="Reference Image">
-                </div>
-            </div>
-        </center>
-
-        <div class="desc">
-            <h5><b>
-                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                pred==24 or pred==25 or pred==28 or pred==38 %}
-                Tips to Grow Healthy Plants:
-                {% else %}
-                Brief Description:
-                {% endif %}
-            </b></h5>
-            <p>{{ desc }}</p>
-        </div>
-
-        <div class="prevent-disease">
-            <div id="precautions">
-                <h5><b>
-                    {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                    pred==24 or pred==25 or pred==28 or pred==38 %}
-                    Benefits:
-                    {% else %}
-                    Prevent This Plant Disease By Following Below Steps:
-                    {% endif %}
-                </b></h5>
-                <p>{{ prevent }}</p>
+                <p style="text-align:center;"><b>Your Image</b></p>
+                <img src="{{ uploaded_image }}" class="img-card">
             </div>
 
-            <div id="supplements">
-                <center>
-                    <h5><b>
-                        {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                        pred==24 or pred==25 or pred==28 or pred==38 %}
-                        Fertilizer:
-                        {% else %}
-                        Supplements:
-                        {% endif %}
-                    </b></h5>
-                    <p>{{ sname }}</p>
-                    <img src="{{ simage }}" width="200" height="200" alt="Supplement Image">
-                    <p><a style="text-decoration: none;" target="_blank" href="{{ buy_link }}"><button class="upload-btn btn-blue-outline">Buy</button></a></p>
-                </center>
+            <div>
+                <p style="text-align:center;"><b>Reference</b></p>
+                <img src="{{ image_url }}" class="img-card">
             </div>
         </div>
-
-        <center>
-            <p><a href="/index" class="upload-btn btn-green-outline">Back to Upload</a></p>
-        </center>
     </div>
-</body>
-</html>
-=======
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"> -->
-  <link rel="stylesheet" href="../static/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plant Disease Detection</title>
-</head>
-<body>
 
-    
-    <div class="navbar">
-      <nav>
-          <div id="site-logo">
-              <a href="/">
-                  <img id="logo" src="{{ url_for('static',filename='download.png') }}" alt="logo">
-              </a>
-          </div> <!-- End of Logo-->
-
-
-      </nav>
-    </div> <!--End of navbar -->
-
-    <div class="submit-container">
-
-      <h1 style="text-align: center;"><b>{{title}}🍂</b></h1>
-
-      <center>
-        <div>
-              <div style="width: 30%;">
-    
-                <img src="{{image_url}}" width="350" height="350">
-    
-              </div>
-          </div>        
-        </center>
-        
-        <div class="desc">
-          <h5><b>
-            <!-- {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-            pred==24 or pred==25 or pred==28 or pred==38 %}
-            Tips to Grow Healthy Plants :
+    <!-- Description -->
+    <div class="card">
+        <h3 class="section-title">
+            {% if pred in [3,5,7,11,15,18,20,23,24,25,28,38] %}
+            Tips to Grow Healthy Plants:
             {% else %}
-            Brief Descritpion :
-            {% endif %} -->
-            Brief Descritpion :
-
-          </b></h5>
-          <p>
-            {{desc}}
-          </p>
-        </div>
-
-
-        <div class="prevent-disease">
-
-          <div id="precautions">
-            <h5><b>
-              {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-              pred==24 or pred==25 or pred==28 or pred==38 %}
-              Benefits :
-              {% else %}
-              Prevent This Plant Disease By follow below steps :
-              {% endif %}
-            </b></h5>
-          <p>
-            {{prevent}}
-          </p>
-
-          </div>
-
-          <div id="supplements">
-
-            <center>
-              <h5>
-                <b>
-                  {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                  pred==24 or pred==25 or pred==28 or pred==38 %}
-                  Fertilizer :
-                  {% else %}
-                  Supplements :
-                  {% endif %}
-                </b>
-              </h5>
-  
-              <a style="text-decoration: none;" target="_blank" href={{buy_link}}><button class="upload-btn btn-blue-outline">Buy</button></a>
-            </center>
-
-          </div>
-
-        </div>
-
+            Brief Description:
+            {% endif %}
+        </h3>
+        <p>{{ desc }}</p>
     </div>
 
-  
+    <!-- Prevention + Supplements -->
+    <div class="card">
+        <h3 class="section-title">
+            {% if pred in [3,5,7,11,15,18,20,23,24,25,28,38] %}
+            Benefits:
+            {% else %}
+            Prevention Steps:
+            {% endif %}
+        </h3>
+        <p>{{ prevent }}</p>
+
+        <hr style="margin:20px 0;">
+
+        <div style="text-align:center;">
+            <h3 class="section-title">
+                {% if pred in [3,5,7,11,15,18,20,23,24,25,28,38] %}
+                Fertilizer:
+                {% else %}
+                Recommended Supplement:
+                {% endif %}
+            </h3>
+
+            <img src="{{ simage }}" width="200" height="200">
+            <p><b>{{ sname }}</b></p>
+
+            <a target="_blank" href="{{ buy_link }}">
+                <button class="buy-btn">Buy Now</button>
+            </a>
+        </div>
+    </div>
+
+    <center>
+        <a href="/index"><button class="back-btn">Back to Upload</button></a>
+    </center>
+
+</div>
+
 </body>
 </html>
->>>>>>> 2c5c79985acb707a9f32c0c4f4195ecf6661f257
